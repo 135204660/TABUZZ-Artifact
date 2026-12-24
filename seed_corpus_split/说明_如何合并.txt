@@ -1,0 +1,13 @@
+seed_corpus.zip 按 16MB 拆成两个部分（GitHub 网页版上传单文件上限 25MB）：
+
+  seed_corpus.zip.001  (16,000,000 字节)
+  seed_corpus.zip.002  (15,779,211 字节)
+
+合并方法（任选其一）：
+  Windows CMD:   copy /b seed_corpus.zip.001+seed_corpus.zip.002 seed_corpus.zip
+  PowerShell:    [IO.File]::WriteAllBytes("seed_corpus.zip", [IO.File]::ReadAllBytes("seed_corpus.zip.001") + [IO.File]::ReadAllBytes("seed_corpus.zip.002"))
+  Linux/macOS:   cat seed_corpus.zip.001 seed_corpus.zip.002 > seed_corpus.zip
+
+合并后的 SHA256：E1C444BEAB463D786BFEB654FACB1E716035672B8D7A44E13F61641C05F54FB1
+
+如果你用 git 命令行 / GitHub Desktop 上传，可以直接传原来的 seed_corpus.zip（31.8MB，git 单文件上限 100MB，没问题）。
